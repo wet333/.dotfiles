@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
 # bootstrap.sh - Install git, clone the repo and run install.sh on a clean system (no dependencies).
-# Usage: curl -fsSL https://raw.githubusercontent.com/wet333/dotfiles/master/bootstrap.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/wet333/.dotfiles/master/bootstrap.sh | bash
 # Optional env: DOTFILES_DIR (clone dest, default $HOME/.dotfiles), DOTFILES_REPO (URL), DOTFILES_REF (branch/tag, default master).
 
 set -euo pipefail
 
-DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/wet333/dotfiles.git}"
+DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/wet333/.dotfiles.git}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/.dotfiles}"
 DOTFILES_REF="${DOTFILES_REF:-master}"
 

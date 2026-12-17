@@ -60,7 +60,7 @@ The repo has three kinds of things: a couple of entry-point scripts at the top, 
 
 ## Setup steps
 
-- **`00-system-update.sh`** — refresh metadata + upgrade.
+- **`00-system-update.sh`** — refresh metadata + full upgrade (`apt full-upgrade`, so new kernels aren't held back). apt calls wait for PackageKit & co. to release the lock (`APT_LOCK_TIMEOUT`, default 300s).
 - **`01-core-packages.sh`** — everyday CLI utilities.
 - **`02-ssh.sh`** — openssh-server + service, `~/.ssh` (700), generates a key only if absent.
 - **`03-git-identity.sh`** — global git identity + defaults from `.env`.

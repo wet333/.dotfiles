@@ -12,13 +12,13 @@ re-running never breaks an already-configured machine.
 On a brand-new machine (no repo yet):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/wet333/dotfiles/master/bootstrap.sh | bash
+curl -fsSL https://raw.githubusercontent.com/wet333/.dotfiles/master/bootstrap.sh | bash
 ```
 
 Or if you've already cloned it:
 
 ```bash
-git clone https://github.com/wet333/dotfiles.git ~/.dotfiles
+git clone https://github.com/wet333/.dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```

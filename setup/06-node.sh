@@ -38,6 +38,12 @@ fnm install --lts
 fnm default lts-latest
 
 # --- pnpm (via corepack) -----------------------------------------------------
+# Node.js 25+ no longer bundles corepack; install it from npm when it's missing.
+if ! have corepack && have npm; then
+    log "corepack is not bundled with this Node.js; installing it via npm..."
+    npm install -g corepack
+fi
+
 if have corepack; then
     log "Enabling pnpm via corepack..."
     corepack enable pnpm

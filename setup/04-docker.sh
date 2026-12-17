@@ -34,8 +34,8 @@ setup_docker_repo_apt() {
         *)      slug="ubuntu" ;;
     esac
 
-    sudo apt-get update -y
-    sudo apt-get install -y ca-certificates curl
+    pkg_update
+    pkg_install ca-certificates curl
     sudo install -m 0755 -d /etc/apt/keyrings
     sudo curl -fsSL "https://download.docker.com/linux/$slug/gpg" \
         -o /etc/apt/keyrings/docker.asc
@@ -45,7 +45,7 @@ setup_docker_repo_apt() {
     codename="$(. /etc/os-release && echo "${VERSION_CODENAME:-${UBUNTU_CODENAME:-}}")"
     echo "deb [arch=$arch signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/$slug $codename stable" \
         | sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
-    sudo apt-get update -y
+    pkg_update
 }
 
 # --- Install -----------------------------------------------------------------
